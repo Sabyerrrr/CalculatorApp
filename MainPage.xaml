@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalculatorApp.MainPage"
+             BackgroundColor="Black">
+
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+        <Style x:Key="GrayButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#808080" />
+        </Style>
+        <Style x:Key="OrangeButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#FFA500" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="2.5*, *, *, *, *, *" 
+          ColumnDefinitions="*, *, *, *"
+          RowSpacing="2" 
+          ColumnSpacing="2" 
+          BackgroundColor="#333333">
+        <Label x:Name="DisplayLabel" 
+               Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4" 
+               Text="0" 
+               TextColor="White" 
+               BackgroundColor="Black" 
+               FontSize="72" 
+               HorizontalTextAlignment="End" 
+               VerticalTextAlignment="End" 
+               Padding="20,10" 
+               LineBreakMode="HeadTruncation"/>
+
+        <Button Text="C" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GrayButton}" Clicked="OnClearClicked" />
+        <Button Text="DEL" Grid.Row="1" Grid.Column="2" Style="{StaticResource GrayButton}" Clicked="OnDeleteClicked" />
+        <Button Text="/" Grid.Row="1" Grid.Column="3" Style="{StaticResource OrangeButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="7" Grid.Row="2" Grid.Column="0" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="8" Grid.Row="2" Grid.Column="1" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="9" Grid.Row="2" Grid.Column="2" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="x" Grid.Row="2" Grid.Column="3" Style="{StaticResource OrangeButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="4" Grid.Row="3" Grid.Column="0" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="5" Grid.Row="3" Grid.Column="1" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="6" Grid.Row="3" Grid.Column="2" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="-" Grid.Row="3" Grid.Column="3" Style="{StaticResource OrangeButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="1" Grid.Row="4" Grid.Column="0" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="2" Grid.Row="4" Grid.Column="1" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="3" Grid.Row="4" Grid.Column="2" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="+" Grid.Row="4" Grid.Column="3" Style="{StaticResource OrangeButton}" Clicked="OnOperatorClicked" />
+
+        <Button Text="0" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource GrayButton}" Clicked="OnNumberClicked" />
+        <Button Text="." Grid.Row="5" Grid.Column="2" Style="{StaticResource GrayButton}" Clicked="OnDecimalClicked" />
+        <Button Text="=" Grid.Row="5" Grid.Column="3" Style="{StaticResource OrangeButton}" Clicked="OnCalculateClicked" />
+
+    </Grid>
+</ContentPage>
